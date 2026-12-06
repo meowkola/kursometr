@@ -1,0 +1,12 @@
+.git
+.env*
+data
+*.session*
+__pycache__
+tests
+.venv
+.pytest_cache
+*.docx
+deploy-state.json
+*.pem
+*.key

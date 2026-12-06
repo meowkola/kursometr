@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#142e51">
+<title>Курсометр — валютный обзор</title>
+<link rel="icon" href="/static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/fonts/inter.css">
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/dashboard.js"></script>
+</head>
+<body>
+<main class="wrap" id="overview">
+  <div class="pairbar" id="pairs" role="group" aria-label="Валютная пара"></div>
+  <section class="analysis" aria-label="Выбранная валютная пара">
+    <div class="note">
+      <div class="note-head"><span id="note-source">Банк России</span><span id="note-symbol" class="currency-mark" aria-hidden="true">$</span></div>
+      <div class="note-body"><h1 id="pair-name">Доллар США</h1>
+      <div class="amount"><span id="lead">—</span> <small id="unit">₽</small></div>
+      <div class="move" id="move"></div></div>
+      <canvas id="engraving" aria-hidden="true"></canvas>
+      <div class="note-foot" id="note-foot">Дата котировки уточняется</div>
+    </div>
+    <section class="chart-panel">
+      <div class="chart-head"><div><h2>Динамика курса</h2><p id="window">Последние 30 дней</p></div>
+        <div class="segments" id="periods" role="group" aria-label="Период графика">
+          <button data-days="7" aria-pressed="false">7 дн.</button><button data-days="30" aria-pressed="true">30 дн.</button><button data-days="90" aria-pressed="false">90 дн.</button>
+        </div>
+      </div>
+      <div class="plot-wrap" id="plot-wrap"><div id="plot" tabindex="0" role="group" aria-label="График курса. Стрелки влево и вправо выбирают дату."></div><div id="tip" class="tip" hidden></div></div>
+      <div class="legend" id="legend" role="group" aria-label="Линии на графике"></div>
+      <span class="sr" id="plot-readout" aria-live="polite"></span>
+    </section>
+  </section>
+  <div class="metrics" id="metrics" aria-label="Показатели выбранной пары"></div>
+  <section id="quotes" class="quotes">
+    <div class="section-head"><h2>Котировки по источникам</h2><span id="table-date"></span></div>
+    <div id="table-wrap"></div>
+    <div class="collection-details"><span id="collect-status" role="status">Проверяем данные</span><span id="schedule"></span></div>
+    <p class="footnote" id="asof"></p>
+    <p class="footnote"><a href="https://www.cbr.ru/development/SXML/">Источник официальных курсов — Банк России</a></p>
+  </section>
+  <p id="load-error" role="alert" hidden></p>
+</main>
+<footer><div class="wrap">Курсометр <span>Архив валютных котировок</span></div></footer>
+</body></html>

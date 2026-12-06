@@ -1,0 +1,23 @@
+services:
+  dashboard:
+    build: .
+    restart: unless-stopped
+    network_mode: host
+    command: ["uvicorn", "app:app", "--host", "${DASHBOARD_BIND:-127.0.0.1}", "--port", "8786", "--workers", "1"]
+    environment:
+      RATES_API_URL: http://127.0.0.1:1212
+      ACCESS_TOKEN: ${ACCESS_TOKEN:?Pass the existing service .env using --env-file}
+      PROFX_CHAT: ${PROFX_CHAT:-https://t.me/ProFX_live}
+      ROYAL_CHAT: ${ROYAL_CHAT:-https://t.me/royalcommunitykg}
+      CBR_XML_URL: ${CBR_XML_URL:-https://www.cbr.ru/scripts/XML_daily.asp}
+      COLLECT_AT: ${COLLECT_AT:-09:00}
+      RATES_DB: /app/data/kursometr.sqlite3
+    volumes:
+      - archive:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://${DASHBOARD_BIND:-127.0.0.1}:8786/health', timeout=3).close()"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+volumes:
+  archive:

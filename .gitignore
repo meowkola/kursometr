@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+data/
+__pycache__/
+.pytest_cache/
+.venv/
+*.session*
+deploy-state.json
+*.sqlite3*
+*.pem
+*.key
+*.docx
+!/Курсометр — доклад по OSINT.docx
+~$*
